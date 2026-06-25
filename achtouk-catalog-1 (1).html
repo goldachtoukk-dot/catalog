@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACHTOUK — Catalogue de Bijoux en Or | دليل أشتوك للمجوهرات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --pink-50:#fff8fa;
+    --pink-100:#fbe7ed;
+    --pink-150:#f6d8e3;
+    --pink-200:#f2c4d4;
+    --pink-300:#e9a8c0;
+    --pink-600:#c87b98;
+    --pink-700:#a85c79;
+    --ink:#2a1e23;
+    --ink-soft:#6b525c;
+    --gold:#b08538;
+    --gold-light:#dcb96d;
+    --gold-soft:#e9d3a3;
+    --surface:var(--white);
+    --surface-alt:var(--pink-50);
+    --surface-card:var(--white);
+    --text:var(--ink);
+    --text-soft:var(--ink-soft);
+    --border:rgba(42,30,35,.09);
+    --shadow:0 24px 50px -28px rgba(168,92,121,.45);
+    --shadow-sm:0 10px 24px -16px rgba(168,92,121,.4);
+    --nav-bg:rgba(255,255,255,.78);
+    transition:background-color .4s ease,color .4s ease;
+  }
+  [data-theme="dark"]{
+    --surface:#1c1318;
+    --surface-alt:#241820;
+    --surface-card:#241820;
+    --pink-50:#2b1c24;
+    --pink-100:#32212a;
+    --pink-150:#3a2630;
+    --text:#f8ecf0;
+    --text-soft:#cba9b6;
+    --border:rgba(248,236,240,.1);
+    --shadow:0 24px 50px -22px rgba(0,0,0,.65);
+    --shadow-sm:0 10px 24px -16px rgba(0,0,0,.55);
+    --nav-bg:rgba(28,19,24,.78);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--surface);
+    color:var(--text);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background-color .4s ease,color .4s ease;
+  }
+  html[data-lang="ar"] body{font-family:'Tajawal', sans-serif; font-weight:400;}
+  h1,h2,h3,.display{font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacing:.01em;}
+  html[data-lang="ar"] h1, html[data-lang="ar"] h2, html[data-lang="ar"] h3, html[data-lang="ar"] .display{
+    font-family:'Aref Ruqaa', serif; font-weight:700; letter-spacing:0;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{padding: clamp(3rem,7vw,6.5rem) 0;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 clamp(1.2rem,4vw,2.5rem);}
+
+  /* language toggling */
+  html[data-lang="fr"] .t-ar{display:none;}
+  html[data-lang="ar"] .t-fr{display:none;}
+
+  /* ===== top utility bar ===== */
+  .utility{
+    background:var(--ink); color:var(--pink-100);
+    font-size:.78rem; letter-spacing:.06em;
+  }
+  [data-theme="dark"] .utility{background:#120c0f;}
+  .utility .wrap{display:flex; justify-content:space-between; align-items:center; padding:.5rem clamp(1.2rem,4vw,2.5rem);}
+  .utility-msg{display:flex; align-items:center; gap:.5rem; opacity:.9;}
+  .utility-controls{display:flex; align-items:center; gap:.7rem;}
+  .pill-toggle{
+    display:flex; border:1px solid rgba(255,255,255,.25); border-radius:999px; overflow:hidden;
+  }
+  .pill-toggle button{
+    border:0; background:transparent; color:var(--pink-100);
+    padding:.32rem .8rem; font-size:.74rem; cursor:pointer; font-family:'Jost',sans-serif;
+    transition:background .25s ease, color .25s ease;
+  }
+  .pill-toggle button.active{background:var(--gold-light); color:var(--ink); font-weight:500;}
+  .icon-btn{
+    width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+    background:transparent; color:var(--pink-100); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .25s ease, transform .4s ease;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.12);}
+  .icon-btn svg{width:15px; height:15px;}
+
+  /* ===== nav ===== */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:1rem clamp(1.2rem,4vw,2.5rem);}
+  .brand{display:flex; align-items:center; gap:.6rem;}
+  .brand-mark{
+    width:40px; height:40px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold) 70%);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink); font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.15rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand-name{font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; letter-spacing:.04em;}
+  html[data-lang="ar"] .brand-name{font-family:'Aref Ruqaa', serif;}
+  .brand-sub{display:block; font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--text-soft); font-family:'Jost',sans-serif;}
+  html[data-lang="ar"] .brand-sub{font-family:'Tajawal',sans-serif; letter-spacing:.02em;}
+
+  nav.links{display:flex; gap:2.1rem;}
+  nav.links a{font-size:.92rem; letter-spacing:.03em; color:var(--text-soft); position:relative; padding-bottom:4px;}
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav.links a:hover{color:var(--text);}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--ink); color:var(--pink-50);
+    padding:.6rem 1.2rem; border-radius:999px; font-size:.85rem;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  [data-theme="dark"] .nav-cta{background:var(--gold); color:#1c1318;}
+  .nav-cta:hover{transform:translateY(-2px);}
+  .nav-cta svg{width:16px; height:16px;}
+  .nav-right{display:flex; align-items:center; gap:1.4rem;}
+  .burger{display:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--border); align-items:center; justify-content:center; background:transparent; cursor:pointer;}
+  .burger svg{width:18px; height:18px;}
+
+  /* ===== hero ===== */
+  .hero{position:relative; padding-top:clamp(2.5rem,6vw,4rem); overflow:hidden;}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem,5vw,4rem); align-items:center;}
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:1.2rem;
+  }
+  html[data-lang="ar"] .hero-eyebrow{letter-spacing:.04em;}
+  .hero-eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
+  .hero h1{font-size:clamp(2.6rem,5.2vw,4.3rem); line-height:1.06; color:var(--text);}
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero p.lead{margin-top:1.4rem; font-size:1.05rem; color:var(--text-soft); max-width:46ch;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:1rem; margin-top:2.2rem;}
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem;
+    padding:.9rem 1.6rem; border-radius:999px; font-size:.92rem; cursor:pointer; border:1px solid transparent;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .btn svg{width:18px; height:18px;}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold)); color:#241808; box-shadow:var(--shadow-sm); font-weight:500;}
+  .btn-gold:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .btn-outline{border-color:var(--border); color:var(--text);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+
+  .hero-stats{display:flex; gap:clamp(1.4rem,4vw,2.6rem); margin-top:3rem; padding-top:1.8rem; border-top:1px solid var(--border);}
+  .hero-stats div b{display:block; font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--text);}
+  html[data-lang="ar"] .hero-stats div b{font-family:'Aref Ruqaa',serif;}
+  .hero-stats div span{font-size:.74rem; letter-spacing:.06em; color:var(--text-soft); text-transform:uppercase;}
+
+  .hero-visual{position:relative;}
+  .hero-frame{
+    position:relative; border-radius:28px; overflow:hidden; aspect-ratio:4/5;
+    box-shadow:var(--shadow);
+  }
+  .hero-frame img{width:100%; height:100%; object-fit:cover;}
+  .hero-frame::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(42,30,35,0) 55%, rgba(42,30,35,.55));
+  }
+  .hero-tag{
+    position:absolute; left:22px; bottom:22px; z-index:2;
+    background:rgba(255,255,255,.92); color:var(--ink);
+    padding:.7rem 1rem; border-radius:14px; font-size:.78rem;
+    box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:.6rem;
+  }
+  html[dir="rtl"] .hero-tag{left:auto; right:22px;}
+  .hero-tag .gold-dot{width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .hero-orbit{
+    position:absolute; top:-30px; right:-30px; width:140px; height:140px;
+    border:1px solid var(--gold-soft); border-radius:50%; opacity:.5;
+    animation:spin 26s linear infinite;
+  }
+  html[dir="rtl"] .hero-orbit{right:auto; left:-30px;}
+  .hero-orbit::before{
+    content:""; position:absolute; top:-4px; left:50%; width:8px; height:8px; margin-left:-4px;
+    border-radius:50%; background:var(--gold);
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ===== gold thread divider (signature element) ===== */
+  .thread{width:100%; height:46px; margin:0 auto; display:block; overflow:visible;}
+  .thread path{
+    fill:none; stroke:var(--gold); stroke-width:1.4; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .thread.in-view path{stroke-dashoffset:0;}
+  .thread circle{fill:var(--gold); opacity:0; transition:opacity .6s ease 1.2s;}
+  .thread.in-view circle{opacity:1;}
+
+  /* ===== category strip ===== */
+  .categories{background:var(--surface-alt);}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 3rem;}
+  .section-head .kicker{
+    font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:.7rem;
+  }
+  html[data-lang="ar"] .section-head .kicker{letter-spacing:.04em;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);}
+  .section-head p{color:var(--text-soft); margin-top:.9rem;}
+
+  .cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem;}
+  .cat-card{
+    background:var(--surface-card); border:1px solid var(--border); border-radius:20px;
+    padding:1.8rem 1.3rem; text-align:center; cursor:pointer;
+    opacity:0; transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .cat-card.in-view{opacity:1; transform:translateY(0);}
+  .cat-card:hover{border-color:var(--gold-soft); box-shadow:var(--shadow-sm); transform:translateY(-5px);}
+  .cat-card .icon-wrap{
+    width:56px; height:56px; margin:0 auto 1rem; border-radius:50%;
+    background:var(--pink-100); display:flex; align-items:center; justify-content:center;
+  }
+  .cat-card svg{width:26px; height:26px; stroke:var(--gold-light); fill:none; stroke-width:1.4;}
+  [data-theme="dark"] .cat-card svg{stroke:var(--gold-light);}
+  .cat-card h3{font-size:1.15rem;}
+  .cat-card span{display:block; font-size:.78rem; color:var(--text-soft); margin-top:.3rem;}
+
+  /* ===== product sections ===== */
+  .cat-section-title{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2rem; gap:1rem; flex-wrap:wrap;}
+  .cat-section-title h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .cat-section-title .count{font-size:.8rem; color:var(--text-soft); letter-spacing:.05em;}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem;}
+  .card{
+    background:var(--surface-card); border:1px solid var(--border); border-radius:22px; overflow:hidden;
+    opacity:0; transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .card.in-view{opacity:1; transform:translateY(0);}
+  .card:hover{box-shadow:var(--shadow); border-color:var(--gold-soft);}
+  .card-img{position:relative; aspect-ratio:1/1; overflow:hidden;}
+  .card-img img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .card:hover .card-img img{transform:scale(1.06);}
+  .card-badge{
+    position:absolute; top:14px; left:14px; background:rgba(255,255,255,.92); color:var(--ink);
+    font-size:.68rem; letter-spacing:.05em; padding:.32rem .7rem; border-radius:999px;
+  }
+  html[dir="rtl"] .card-badge{left:auto; right:14px;}
+  .card-body{padding:1.3rem 1.4rem 1.5rem;}
+  .card-cat{font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold);}
+  .card-body h3{font-size:1.35rem; margin-top:.35rem;}
+  .card-body p.desc{font-size:.88rem; color:var(--text-soft); margin-top:.5rem; min-height:2.6em;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--border);}
+  .price{font-size:.82rem; color:var(--text-soft);}
+  .wa-link{
+    display:inline-flex; align-items:center; gap:.4rem; font-size:.82rem; color:#fff;
+    background:#25D366; padding:.5rem .9rem; border-radius:999px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .wa-link:hover{transform:translateY(-2px); box-shadow:0 10px 20px -10px rgba(37,211,102,.6);}
+  .wa-link svg{width:14px; height:14px; fill:#fff;}
+
+  /* ===== trust strip ===== */
+  .trust{background:var(--surface-alt);}
+  .trust-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem;}
+  .trust-item{
+    text-align:center; padding:2rem 1.2rem;
+    opacity:0; transform:translateY(20px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .trust-item.in-view{opacity:1; transform:translateY(0);}
+  .trust-item .icon-wrap{
+    width:58px; height:58px; margin:0 auto 1rem; border-radius:50%;
+    background:var(--surface-card); border:1px solid var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .trust-item svg{width:26px; height:26px; stroke:var(--gold); fill:none; stroke-width:1.3;}
+  .trust-item h3{font-size:1.1rem;}
+  .trust-item p{font-size:.86rem; color:var(--text-soft); margin-top:.5rem;}
+
+  /* ===== CTA banner ===== */
+  .cta-banner{
+    background:linear-gradient(135deg, var(--ink), #3a2530);
+    color:var(--pink-50); border-radius:28px; padding:clamp(2.4rem,5vw,4rem);
+    text-align:center; position:relative; overflow:hidden;
+  }
+  [data-theme="dark"] .cta-banner{background:linear-gradient(135deg,#241820,#3a2530);}
+  .cta-banner::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 20% 20%, rgba(220,185,109,.18), transparent 45%),
+               radial-gradient(circle at 80% 80%, rgba(220,185,109,.14), transparent 45%);
+  }
+  .cta-banner h2{font-size:clamp(1.9rem,3.6vw,2.6rem); position:relative;}
+  .cta-banner p{color:var(--pink-150); margin:1rem auto 2rem; max-width:46ch; position:relative;}
+  .cta-banner .btn-gold{position:relative;}
+
+  /* ===== footer ===== */
+  footer{border-top:1px solid var(--border); padding:3.5rem 0 1.6rem;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.5rem; padding-bottom:2.4rem;}
+  .footer-brand p{color:var(--text-soft); font-size:.9rem; margin-top:.9rem; max-width:32ch;}
+  footer h4{font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-soft); margin-bottom:1rem;}
+  footer ul li{margin-bottom:.6rem; font-size:.9rem;}
+  footer ul li a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+    border-top:1px solid var(--border); padding-top:1.4rem; font-size:.78rem; color:var(--text-soft);
+  }
+
+  /* ===== floating WhatsApp ===== */
+  .float-wa{
+    position:fixed; inset-block-end:24px; inset-inline-end:24px; z-index:60;
+    width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 16px 30px -12px rgba(37,211,102,.65);
+  }
+  .float-wa svg{width:28px; height:28px; fill:#fff;}
+  .float-wa::before{
+    content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid #25D366;
+    animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.85); opacity:.7;} 100%{transform:scale(1.35); opacity:0;}}
+
+  /* ===== reveal base ===== */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ===== responsive ===== */
+  @media (max-width:980px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr;}
+    .cat-grid{grid-template-columns:1fr 1fr;}
+    .hero-stats{flex-wrap:wrap; row-gap:1rem;}
+    .footer-grid{grid-template-columns:1fr;}
+    .utility .wrap{font-size:.7rem;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== utility bar ===== -->
+<div class="utility">
+  <div class="wrap">
+    <div class="utility-msg">
+      <span class="t-fr">✦ Pièces sélectionnées à la main — commande directe via WhatsApp</span>
+      <span class="t-ar">✦ قطع مُنتقاة بعناية — اطلب مباشرة عبر واتساب</span>
+    </div>
+    <div class="utility-controls">
+      <div class="pill-toggle" role="group" aria-label="language">
+        <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+        <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== nav ===== -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <span class="brand-mark">A</span>
+      <span>
+        <span class="brand-name">ACHTOUK</span>
+        <span class="brand-sub t-fr">Catalogue de Bijoux en Or</span>
+        <span class="brand-sub t-ar">دليل المجوهرات الذهبية</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#collections"><span class="t-fr">Collections</span><span class="t-ar">المجموعات</span></a>
+      <a href="#colliers"><span class="t-fr">Colliers</span><span class="t-ar">العقود</span></a>
+      <a href="#bagues"><span class="t-fr">Bagues</span><span class="t-ar">الخواتم</span></a>
+      <a href="#about"><span class="t-fr">À propos</span><span class="t-ar">من نحن</span></a>
+      <a href="#contact"><span class="t-fr">Contact</span><span class="t-ar">تواصل</span></a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%20ACHTOUK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20bijoux.">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3zm0 21.74h-.01a10.8 10.8 0 0 1-5.5-1.51l-.4-.24-4.86 1.27 1.3-4.73-.26-.49a9.9 9.9 0 0 1-1.52-5.08c0-5.47 4.46-9.92 9.96-9.92 5.49 0 9.96 4.45 9.96 9.92 0 5.48-4.47 9.78-9.67 9.78zm5.46-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.74-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+        <span class="t-fr">Commander</span><span class="t-ar">اطلب الآن</span>
+      </a>
+      <button class="burger" aria-label="menu" onclick="document.querySelector('nav.links').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== hero ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="hero-eyebrow"><span class="dot"></span>
+        <span class="t-fr">Or 18 carats · Maroc</span><span class="t-ar">ذهب عيار 18 · المغرب</span>
+      </span>
+      <h1>
+        <span class="t-fr">Un éclat qui<br>vous <em>ressemble</em></span>
+        <span class="t-ar">بريقٌ<br><em>يُشبهكِ</em></span>
+      </h1>
+      <p class="lead t-fr">Le catalogue ACHTOUK réunit colliers, bagues, bracelets et boucles d'oreilles en or, choisis avec soin pour leur finition et leur éclat. Parcourez, choisissez, commandez en un message.</p>
+      <p class="lead t-ar">يجمع دليل أشتوك بين العقود والخواتم والأساور والأقراط الذهبية، المُنتقاة بعناية لجودة صنعها وبريقها. تصفّحي، اختاري، واطلبي برسالة واحدة.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%20ACHTOUK%2C%20je%20souhaite%20commander.">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3zm0 21.74h-.01a10.8 10.8 0 0 1-5.5-1.51l-.4-.24-4.86 1.27 1.3-4.73-.26-.49a9.9 9.9 0 0 1-1.52-5.08c0-5.47 4.46-9.92 9.96-9.92 5.49 0 9.96 4.45 9.96 9.92 0 5.48-4.47 9.78-9.67 9.78z"/></svg>
+          <span class="t-fr">Commander via WhatsApp</span><span class="t-ar">اطلب عبر واتساب</span>
+        </a>
+        <a class="btn btn-outline" href="#collections">
+          <span class="t-fr">Voir les collections</span><span class="t-ar">عرض المجموعات</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div><b>+120</b><span class="t-fr">Pièces au catalogue</span><span class="t-ar">قطعة في الدليل</span></div>
+        <div><b>4</b><span class="t-fr">Collections</span><span class="t-ar">مجموعات</span></div>
+        <div><b>24/7</b><span class="t-fr">Réponse WhatsApp</span><span class="t-ar">رد عبر واتساب</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-orbit"></div>
+      <div class="hero-frame">
+        <img src="https://images.unsplash.com/photo-1601821765780-754fa98637c1?w=900&q=80&auto=format&fit=crop" alt="ACHTOUK gold jewelry">
+        <div class="hero-tag">
+          <span class="gold-dot"></span>
+          <span class="t-fr">Collection Lumière — Or 18k</span>
+          <span class="t-ar">مجموعة لوميير — ذهب 18</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="150" cy="12" r="4"/>
+  <circle cx="600" cy="13" r="4"/>
+  <circle cx="1050" cy="13" r="4"/>
+</svg>
+
+<!-- ===== categories ===== -->
+<section class="categories" id="collections">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker t-fr">Nos collections</span><span class="kicker t-ar">مجموعاتنا</span>
+      <h2><span class="t-fr">Quatre univers, un seul éclat</span><span class="t-ar">أربعة عوالم، بريقٌ واحد</span></h2>
+      <p class="t-fr">Chaque catégorie est pensée pour sublimer un moment : le quotidien, la fête, l'élégance discrète.</p>
+      <p class="t-ar">كل فئة صُممت لتُضيء لحظة مختلفة: اليوميات، الأفراح، والأناقة الهادئة.</p>
+    </div>
+    <div class="cat-grid">
+      <a href="#colliers" class="cat-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4c2 4 4 6 8 6s6-2 8-6"/><circle cx="12" cy="16" r="3.4"/></svg></div>
+        <h3><span class="t-fr">Colliers</span><span class="t-ar">العقود</span></h3>
+        <span class="t-fr">Chaînes &amp; pendentifs</span><span class="t-ar">سلاسل وقلادات</span>
+      </a>
+      <a href="#bagues" class="cat-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5.2"/><path d="M9.3 9.6 12 4l2.7 5.6"/></svg></div>
+        <h3><span class="t-fr">Bagues</span><span class="t-ar">الخواتم</span></h3>
+        <span class="t-fr">Solitaires &amp; alliances</span><span class="t-ar">سوليتير وخواتم زواج</span>
+      </a>
+      <a href="#bracelets" class="cat-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8.4" ry="5.2"/><path d="M5 9.5c2 1.6 12 1.6 14 0"/></svg></div>
+        <h3><span class="t-fr">Bracelets</span><span class="t-ar">الأساور</span></h3>
+        <span class="t-fr">Maille &amp; jonc</span><span class="t-ar">حلقات وأطواق</span>
+      </a>
+      <a href="#boucles" class="cat-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="2.3"/><path d="M12 8.8c2.6 1.6 3.4 5 1.5 7.6-1.9 2.6-1.5 5.2 1 6.1"/></svg></div>
+        <h3><span class="t-fr">Boucles d'oreilles</span><span class="t-ar">الأقراط</span></h3>
+        <span class="t-fr">Puces &amp; pendants</span><span class="t-ar">حلقات ومعلّقات</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COLLIERS ===== -->
+<section id="colliers">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Colliers</span><span class="t-ar">العقود</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="a1.png" alt="la chain palmer">
+          <span class="card-badge t-fr">Nouveau</span><span class="card-badge t-ar">جديد</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">Chaîne palmier</span><span class="t-ar">سلسلة النخيل</span></h3>
+          <p class="desc t-fr">Chaîne fine en or, finition miroir, fermoir mousqueton sécurisé.</p>
+          <p class="desc t-ar">سلسلة ذهبية رفيعة بلمسة مرآة، وإغلاق آمن ومتين.</p>
+          <div class="card-foot">
+            <span class="price t-fr">26 grammes</span><span class="price t-ar">26 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Collier%20Cha%C3%AEne%20Lumi%C3%A8re%20%E2%80%94%20%D8%A7%D9%84%D8%B9%D9%82%D8%AF%20%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D9%84%D9%88%D9%85%D9%8A%D9%8A%D8%B1">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="a2.png" alt="Collier classic">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">collier classic</span><span class="t-ar">عقد كلاسيكي</span></h3>
+          <p class="desc t-fr">collier classic, vintage et massif.</p>
+          <p class="desc t-ar">عقد كلاسيكي دو خمس رؤوس دهبية وجودة رهيبة</p>
+          <div class="card-foot">
+            <span class="price t-fr">13.2 grammes</span><span class="price t-ar">13.2 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Collier%20Perles%20d'Ambre%20%E2%80%94%20%D8%B9%D9%82%D8%AF%20%D9%84%D8%A2%D9%84%D8%A6%20%D8%A7%D9%84%D8%B9%D9%86%D8%A8%D8%B1">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="a3.png" alt="la chain palmer">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">la chain palmer est lourd</span><span class="t-ar">>سلسلة النخيل</span></h3>
+          <p class="desc t-fr">Chaîne tressée dorée, élégante et intemporelle..</p>
+          <p class="desc t-ar">سلسلة ذهبية مضفورة، أنيقة وخالدة.</p>
+          <div class="card-foot">
+            <span class="price t-fr">37.5 grammes</span><span class="price t-ar">37.5 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Pendentif%20C%C5%93ur%20Dor%C3%A9%20%E2%80%94%20%D9%82%D9%84%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%82%D9%84%D8%A8%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="300" cy="32" r="4"/>
+  <circle cx="750" cy="32" r="4"/>
+</svg>
+<section id="colliers">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Colliers 2 </span><span class="t-ar">العقود 2</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="co4.png" alt="la chain palmer">
+          <span class="card-badge t-fr">Nouveau</span><span class="card-badge t-ar">جديد</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">Chaîne palmier</span><span class="t-ar">سلسلة النخيل</span></h3>
+          <p class="desc t-fr">Chaîne fine en or, finition miroir, fermoir mousqueton sécurisé.</p>
+          <p class="desc t-ar">سلسلة ذهبية بلمسة مرآة، وإغلاق آمن ومتين.</p>
+          <div class="card-foot">
+            <span class="price t-fr">18.6 grammes</span><span class="price t-ar">18.6 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Collier%20Cha%C3%AEne%20Lumi%C3%A8re%20%E2%80%94%20%D8%A7%D9%84%D8%B9%D9%82%D8%AF%20%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D9%84%D9%88%D9%85%D9%8A%D9%8A%D8%B1">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="co5.png" alt="Collier messika">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">collier Messika</span><span class="t-ar">عقد موسيكا</span></h3>
+          <p class="desc t-fr">collier messika,Moderne, léger, adapté à un usage quotidien.</p>
+          <p class="desc t-ar">عقد مناسب للخرجات اليومية والعمل خفيف وعصري .</p>
+          <div class="card-foot">
+            <span class="price t-fr">4.7 grammes</span><span class="price t-ar">4.7 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Collier%20Perles%20d'Ambre%20%E2%80%94%20%D8%B9%D9%82%D8%AF%20%D9%84%D8%A2%D9%84%D8%A6%20%D8%A7%D9%84%D8%B9%D9%86%D8%A8%D8%B1">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="co6.png" alt="Collier pendentif cercle">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Collier</span><span class="card-cat t-ar">عقد</span>
+          <h3><span class="t-fr">Collier pendentif cercle</span><span class="t-ar">عقد ذو علاقة دائرية</span></h3>
+          <p class="desc t-fr">Collier léger, moderne, entièrement doré, sans pierres ni autres ornements.</p>
+          <p class="desc t-ar">عقد خفيف عصري ذهبي كامل بدون اضافات احجار.</p>
+          <div class="card-foot">
+            <span class="price t-fr">4.8 grammes</span><span class="price t-ar">4.8 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Pendentif%20C%C5%93ur%20Dor%C3%A9%20%E2%80%94%20%D9%82%D9%84%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%82%D9%84%D8%A8%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="300" cy="32" r="4"/>
+  <circle cx="750" cy="32" r="4"/>
+</svg>
+
+<!-- ===== BAGUES ===== -->
+<section id="bagues" style="background:var(--surface-alt)">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Bagues</span><span class="t-ar">الخواتم</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh1.png" alt="Bague soleil de babylone">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Bague soleil de babylone</span><span class="t-ar">خاتم شمس بابل</span></h3>
+          <p class="desc t-fr">Une bague élégante au design oriental doré et scintillant..</p>
+          <p class="desc t-ar">خاتم أنيق بتصميم شرقي ذهبي ومتلألئ.</p>
+          <div class="card-foot">
+            <span class="price t-fr">3.5 grammes</span><span class="price t-ar">3.5 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Solitaire%20%C3%89clat%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D8%B3%D9%88%D9%84%D9%8A%D8%AA%D9%8A%D8%B1%20%D8%A8%D8%B1%D9%8A%D9%82">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh2.png" alt="Bague Clou de vis">
+          <span class="card-badge t-fr">Populaire</span><span class="card-badge t-ar">الأكثر طلبًا</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Clou de vis</span><span class="t-ar">خاتم الفيس الفاخر</span></h3>
+          <p class="desc t-fr">Bague elegant au design moderne.</p>
+          <p class="desc t-ar">خاتم انيق وعصري للاستعمال اليومي.</p>
+          <div class="card-foot">
+            <span class="price t-fr">2.5 grammes</span><span class="price t-ar">2.5 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Sertie%20Diamant%C3%A9e%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D9%85%D8%B1%D8%B5%D9%91%D8%B9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh3.png" alt="Bague couronne d`or royal">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Bague couronne d`or royal</span><span class="t-ar">خاتم تاج الذهب الملكي</span></h3>
+          <p class="desc t-fr">Bague couronne d`or royal:elegance intemporelle en or 18 k au design raffine.</p>
+          <p class="desc t-ar">خاتم الذهب الملكي اناقة خالدة ذهبية 18 كارا وتصميم مميز.</p>
+          <div class="card-foot">
+            <span class="price t-fr">3.8 grammes</span><span class="price t-ar">3.8 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Alliance%20Pure%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%AC%20%D8%A7%D9%84%D9%86%D9%82%D9%8A">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="450" cy="12" r="4"/>
+  <circle cx="900" cy="12" r="4"/>
+</svg>
+<section id="bagues" style="background:var(--surface-alt)">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Bagues 2</span><span class="t-ar">الخواتم 2</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh4.png" alt="bague 3D">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Bague 3D</span><span class="t-ar">خاتم 3D</span></h3>
+          <p class="desc t-fr">Bague emblématique, reconnue pour sa solidité et son grand succès. .</p>
+          <p class="desc t-ar">خاتم معروف بشعبيته و متانته.</p>
+          <div class="card-foot">
+            <span class="price t-fr">2.9 grammes</span><span class="price t-ar">2.9 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Solitaire%20%C3%89clat%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D8%B3%D9%88%D9%84%D9%8A%D8%AA%D9%8A%D8%B1%20%D8%A8%D8%B1%D9%8A%D9%82">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh5.png" alt="Bague loubane vert royale">
+          <span class="card-badge t-fr">Rare</span><span class="card-badge t-ar">الأندر</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Bague loubane vert royale</span><span class="t-ar">خاتم الفيس الفاخر</span></h3>
+          <p class="desc t-fr">Bague élégante au charme traditionnel et raffiné..</p>
+          <p class="desc t-ar">خاتم أصيل ذو حجر يشبه اللبان الملكي خاتم نادر وعريق .</p>
+          <div class="card-foot">
+            <span class="price t-fr">11.2 grammes</span><span class="price t-ar">11.2 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Sertie%20Diamant%C3%A9e%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D9%85%D8%B1%D8%B5%D9%91%D8%B9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="kh6 (2).png" alt="Bague Solitaire">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bague</span><span class="card-cat t-ar">خاتم</span>
+          <h3><span class="t-fr">Bague solotaire</span><span class="t-ar">خاتم الشمس الذهبية</span></h3>
+          <p class="desc t-fr">Bague Solitaire d`or royal:elegance intemporelle en or 18 k au design raffine.</p>
+          <p class="desc t-ar">خاتم الشمس الذهبية اناقة خالدة ذهبية 18 كارا وتصميم مميز.</p>
+          <div class="card-foot">
+            <span class="price t-fr">3.8 grammes</span><span class="price t-ar">3.8 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Bague%20Alliance%20Pure%20%E2%80%94%20%D8%AE%D8%A7%D8%AA%D9%85%20%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%AC%20%D8%A7%D9%84%D9%86%D9%82%D9%8A">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="450" cy="12" r="4"/>
+  <circle cx="900" cy="12" r="4"/>
+</svg>
+
+<!-- ===== BRACELETS ===== -->
+<section id="bracelets">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Bracelets</span><span class="t-ar">الأساور</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br1.png" alt="Bracelet a bulles de savon">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">Bracelet a bulles de savon</span><span class="t-ar">سوار عصير الصابون</span></h3>
+          <p class="desc t-fr">leger et transparent, tel une bulle de savon.</p>
+          <p class="desc t-ar">خفيف وشفاف كانه فقاعة صابون</p>
+          <div class="card-foot">
+            <span class="price t-fr">17.6 grammes</span><span class="price t-ar">17.6 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Maille%20Cubaine%20%E2%80%94%20%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%A8%D9%8A%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br2.png" alt="Bracelet simple rond">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">braclet fom el gullla</span><span class="t-ar">سوار فم الكلة</span></h3>
+          <p class="desc t-fr">Bracelet flexible pouvant etre porte seul ou associe d'autres braclets.</p>
+          <p class="desc t-ar">سوار مرن يمكن ارتداؤه منفردًا أو مع أساور أخرى.</p>
+          <div class="card-foot">
+            <span class="price t-fr">7.7 grammes</span><span class="price t-ar">7.7 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Souplesse%20Dor%C3%A9e%20%E2%80%94%20%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D8%B9%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br3.png"alt="Bracelet Précieux Orné">
+          <span class="card-badge t-fr">Édition limitée</span><span class="card-badge t-ar">إصدار محدود</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">braclet lucine </span><span class="t-ar">السوار النفيس المُزيّن</span></h3>
+          <p class="desc t-fr">Détails sertis pour une occasion spéciale, écrin offert.</p>
+          <p class="desc t-ar">تفاصيل مرصّعة لمناسبة خاصة، يأتي مع علبة هدية.</p>
+          <div class="card-foot">
+            <span class="price t-fr">6.2 grammes</span><span class="price t-ar">6.2 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Pr%C3%A9cieux%20Orn%C3%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="150" cy="12" r="4"/>
+  <circle cx="600" cy="13" r="4"/>
+  <circle cx="1050" cy="13" r="4"/>
+</svg>
+<section id="bracelets">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Bracelets 2</span><span class="t-ar">الأساور 2</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br4.png" alt="Bracelet el nabala el fassia">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">Bracelet el nabala el fassia</span><span class="t-ar">سوار النبالة الفاسية</span></h3>
+          <p class="desc t-fr">Bracelet el nabala el fassia, lourd et authentique de fabrication purement fassie.</p>
+          <p class="desc t-ar">سوار النبالة الفاسية سوار ثقيل مناسب للمناسبات وبصناعة فاسية 100%</p>
+          <div class="card-foot">
+            <span class="price t-fr">26.6 grammes</span><span class="price t-ar">26.6 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Maille%20Cubaine%20%E2%80%94%20%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%A8%D9%8A%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br5.png" alt="Bracelet simple rond">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">braclet tkhram el fassia</span><span class="t-ar">سوار التخرام الفاسي</span></h3>
+          <p class="desc t-fr">Bracelet flexible pouvant etre porte seul ou associe d'autres braclets.</p>
+          <p class="desc t-ar">سوار مرن يمكن ارتداؤه منفردًا أو مع أساور أخرى. وفي جميع المناسبات.</p>
+          <div class="card-foot">
+            <span class="price t-fr">7.9 grammes</span><span class="price t-ar">7.9 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Souplesse%20Dor%C3%A9e%20%E2%80%94%20%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D8%B9%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="br6.png"alt="Bracelet clou">
+          <span class="card-badge t-fr">Édition limitée</span><span class="card-badge t-ar">إصدار محدود</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Bracelet</span><span class="card-cat t-ar">سوار</span>
+          <h3><span class="t-fr">braclet Clou </span><span class="t-ar">سوار المسمار</span></h3>
+          <p class="desc t-fr">braclet clou elegance et moderne.</p>
+          <p class="desc t-ar">سوار خفيف وصري مناسب لجميع الاوقات .</p>
+          <div class="card-foot">
+            <span class="price t-fr">1.9 grammes</span><span class="price t-ar">1.9 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20Bracelet%20Pr%C3%A9cieux%20Orn%C3%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<svg class="thread reveal-thread" viewBox="0 0 1200 46" preserveAspectRatio="none">
+  <path d="M0 23 C 150 4, 300 42, 450 23 S 750 4, 900 23 S 1100 42, 1200 23"/>
+  <circle cx="150" cy="12" r="4"/>
+  <circle cx="600" cy="13" r="4"/>
+  <circle cx="1050" cy="13" r="4"/>
+</svg>
+
+
+<!-- ===== BOUCLES D'OREILLES ===== -->
+<section id="boucles" style="background:var(--surface-alt)">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Boucles d'oreilles</span><span class="t-ar">الأقراط</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="b1.png" alt="boucles boulhya'Or">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">boucles boulhya d'Or</span><span class="t-ar">حلقات بولحية</span></h3>
+          <p class="desc t-fr">Magnifiques boucles d’oreilles vintage et rares, d’une qualité exceptionnelle..</p>
+          <p class="desc t-ar">حلقات اذن رائعة عتيقة و نادرة ذات حودة عالية.</p>
+          <div class="card-foot">
+            <span class="price t-fr">5.2 grammes</span><span class="price t-ar">5.2 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Puces%20Perle%20d'Or%20%E2%80%94%20%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D9%84%D8%A4%D9%84%D8%A4%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="b2.png" alt="Pendants Cascade">
+          <span class="card-badge t-fr">Nouveau</span><span class="card-badge t-ar">جديد</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">Boucles d'oreilles papillon</span><span class="t-ar">حلقات الفراشة</span></h3>
+          <p class="desc t-fr">Boucles d'oreilles papillon légères pour un usage quotidien, de haute qualité de fabrication.</p>
+          <p class="desc t-ar">حلقات اذن فراشة خفيفة للاستعمال اليومي ذات حودة تصنيع عالية.</p>
+          <div class="card-foot">
+            <span class="price t-fr">Prix sur demande</span><span class="price t-ar">السعر عند الطلب</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Pendants%20Cascade%20%E2%80%94%20%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D8%A7%D9%84%D8%B4%D9%84%D8%A7%D9%84">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="lozagrn.png" alt="boucles d'oreilles amande">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">boucles d'oreilles amande</span><span class="t-ar">حلقات لوزة حجر اخضر</span></h3>
+          <p class="desc t-fr">Boucles d'oreilles en forme d'amande de haute qualité et magnifiques.</p>
+          <p class="desc t-ar">أقراط اللوزة تصميم مهيب عتيق وجودة عالية</p>
+          <div class="card-foot">
+            <span class="price t-fr">5.3 grammes</span><span class="price t-ar">5.3 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Cr%C3%A9oles%20%C3%89l%C3%A9gance%20%E2%80%94%20%D8%AD%D9%84%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<section id="boucles" style="background:var(--surface-alt)">
+  <div class="wrap">
+    <div class="cat-section-title">
+      <h2><span class="t-fr">Boucles d'oreilles 2</span><span class="t-ar">الأقراط 2</span></h2>
+      <span class="count t-fr">03 pièces — Or 18k</span><span class="count t-ar">٣ قطع — ذهب عيار 18</span>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="b4.png" alt="boucles la Goutte">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">boucles la Goutte original</span><span class="t-ar">حلقات الدمعة الأصلية</span></h3>
+          <p class="desc t-fr">Magnifiques boucles d’oreilles dans tout le couleurs.</p>
+          <p class="desc t-ar">حلقات اذن مناسبة لجميع الأعمار وبجميع الألوان  ذات حودة عالية.</p>
+          <div class="card-foot">
+            <span class="price t-fr">prix sur demande</span><span class="price t-ar">السعر عند الطلب</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Puces%20Perle%20d'Or%20%E2%80%94%20%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D9%84%D8%A4%D9%84%D8%A4%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="b5.png" alt="boucles de III napoleon">
+          <span class="card-badge t-fr">Nouveau</span><span class="card-badge t-ar">جديد</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">boucles de III napoleon</span><span class="t-ar">حلقات نابوليون الثالث</span></h3>
+          <p class="desc t-fr">Boucles d'oreilles napoleon III légères pour un usage quotidien, de haute qualité de fabrication.</p>
+          <p class="desc t-ar">حلقات اذن نابوليون الثالث خفيفة للاستعمال اليومي ذات حودة تصنيع عالية.</p>
+          <div class="card-foot">
+            <span class="price t-fr">Prix sur demande</span><span class="price t-ar">السعر عند الطلب</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Pendants%20Cascade%20%E2%80%94%20%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D8%A7%D9%84%D8%B4%D9%84%D8%A7%D9%84">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="b6.png" alt="boucles d'oreilles amande">
+        </div>
+        <div class="card-body">
+          <span class="card-cat t-fr">Boucles</span><span class="card-cat t-ar">أقراط</span>
+          <h3><span class="t-fr">boucles d'oreilles amande</span><span class="t-ar">حلقات لوزة حجر ابيض</span></h3>
+          <p class="desc t-fr">Boucles d'oreilles en forme d'amande de haute qualité et magnifiques.</p>
+          <p class="desc t-ar">أقراط اللوزة تصميم مهيب عتيق وجودة عالية</p>
+          <div class="card-foot">
+            <span class="price t-fr">5.8 grammes</span><span class="price t-ar">5.8 غرام</span>
+            <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20les%20Cr%C3%A9oles%20%C3%89l%C3%A9gance%20%E2%80%94%20%D8%AD%D9%84%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9">
+              <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+              <span class="t-fr">Demander</span><span class="t-ar">اطلب</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== trust strip ===== -->
+<section class="trust" id="about">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3><span class="t-fr">Or véritable</span><span class="t-ar">ذهب أصلي</span></h3>
+        <p class="t-fr">Chaque pièce est en or 18 carats, vérifiée avant expédition.</p>
+        <p class="t-ar">كل قطعة من ذهب عيار 18، يتم فحصها قبل الإرسال.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="11" rx="2"/><path d="M17 10h2.2a1.8 1.8 0 0 1 1.6 1l1.2 2.4V18h-2"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></div>
+        <h3><span class="t-fr">Livraison soignée</span><span class="t-ar">توصيل بعناية</span></h3>
+        <p class="t-fr">Emballage écrin protégé, suivi de commande sur WhatsApp.</p>
+        <p class="t-ar">تغليف فاخر وآمن، مع متابعة الطلب عبر واتساب.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg></div>
+        <h3><span class="t-fr">Commande simple</span><span class="t-ar">طلب بسيط</span></h3>
+        <p class="t-fr">Un message WhatsApp suffit pour réserver votre pièce.</p>
+        <p class="t-ar">رسالة واتساب واحدة تكفي لحجز قطعتك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA banner ===== -->
+<section>
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <h2><span class="t-fr">Une pièce en tête ?</span><span class="t-ar">هل لديك قطعة في بالك؟</span></h2>
+      <p class="t-fr">Envoyez-nous une photo ou décrivez ce que vous cherchez, notre équipe vous répond rapidement sur WhatsApp.</p>
+      <p class="t-ar">أرسلي لنا صورة أو صفي ما تبحثين عنه، وسيردّ عليك فريقنا بسرعة عبر واتساب.</p>
+      <a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%20ACHTOUK%2C%20je%20cherche%20une%20pi%C3%A8ce%20particuli%C3%A8re.">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3z"/></svg>
+        <span class="t-fr">Discuter sur WhatsApp</span><span class="t-ar">تواصلي عبر واتساب</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== footer ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-name">ACHTOUK</span>
+        </div>
+        <p class="t-fr">Catalogue de bijoux en or — colliers, bagues, bracelets et boucles d'oreilles, à commander directement via WhatsApp.</p>
+        <p class="t-ar">دليل المجوهرات الذهبية — عقود، خواتم، أساور وأقراط، يمكن طلبها مباشرة عبر واتساب.</p>
+      </div>
+      <div>
+        <h4><span class="t-fr">Collections</span><span class="t-ar">المجموعات</span></h4>
+        <ul>
+          <li><a href="#colliers"><span class="t-fr">Colliers</span><span class="t-ar">العقود</span></a></li>
+          <li><a href="#bagues"><span class="t-fr">Bagues</span><span class="t-ar">الخواتم</span></a></li>
+          <li><a href="#bracelets"><span class="t-fr">Bracelets</span><span class="t-ar">الأساور</span></a></li>
+          <li><a href="#boucles"><span class="t-fr">Boucles d'oreilles</span><span class="t-ar">الأقراط</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="t-fr">Contact</span><span class="t-ar">تواصل</span></h4>
+        <ul>
+          <li>
+            <a target="_blank" rel="noopener" href="https://wa.me/212781833587">
+              <span class="t-fr">WhatsApp : 07 81 83 35 87</span>
+              <span class="t-ar">واتساب: 0781833587</span>
+            </a>
+          </li>
+          <li><span class="t-fr">Maroc</span><span class="t-ar">المغرب</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> ACHTOUK — <span class="t-fr">Tous droits réservés</span><span class="t-ar">جميع الحقوق محفوظة</span></span>
+      <span class="t-fr">Catalogue à titre indicatif — prix communiqués sur demande</span>
+      <span class="t-ar">الكتالوج للعرض فقط — الأسعار تُحدد عند الطلب</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== floating WhatsApp ===== -->
+<a class="float-wa" target="_blank" rel="noopener" href="https://wa.me/212781833587?text=Bonjour%20ACHTOUK%2C%20je%20souhaite%20commander." aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.2.6 4.27 1.65 6.05L4 29l8.2-2.15a13 13 0 0 0 3.84.58h.01c6.64 0 12.04-5.36 12.04-11.96C28.09 8.36 22.69 3 16.04 3zm0 21.74h-.01a10.8 10.8 0 0 1-5.5-1.51l-.4-.24-4.86 1.27 1.3-4.73-.26-.49a9.9 9.9 0 0 1-1.52-5.08c0-5.47 4.46-9.92 9.96-9.92 5.49 0 9.96 4.45 9.96 9.92 0 5.48-4.47 9.78-9.67 9.78zm5.46-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.74-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+</a>
+
+<script>
+  // ---- language switching ----
+  function setLang(lang){
+    const html = document.documentElement;
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang === 'ar' ? 'ar' : 'fr');
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  }
+
+  // ---- theme switching ----
+  function toggleTheme(){
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    const icon = document.getElementById('theme-icon');
+    icon.innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>'
+      : '<path d="M20 14.5A8.4 8.4 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5Z"/>';
+  }
+
+  // ---- scroll reveal ----
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.18});
+  document.querySelectorAll('.reveal, .card, .cat-card, .trust-item').forEach(el=>io.observe(el));
+
+  const ioThread = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); ioThread.unobserve(e.target); }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('.thread').forEach(el=>ioThread.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
